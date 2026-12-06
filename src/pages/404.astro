@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+import { url } from '../utils/url';
+---
+
+<Layout title={`Страница не найдена — ${site.name}`} description="Такой страницы нет.">
+  <section class="mx-auto flex max-w-6xl flex-col items-start px-6 py-40">
+    <p class="font-mono text-sm text-accent">404</p>
+    <h1 class="mt-6 text-5xl font-bold tracking-tight md:text-6xl">Страница не найдена</h1>
+    <a href={url('/')} class="mt-12 font-mono text-sm uppercase tracking-wider text-paper transition-colors hover:text-accent">
+      ← На главную
+    </a>
+  </section>
+</Layout>

@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0a0a0c;
+  --color-ink-soft: #15151a;
+  --color-line: #26262e;
+  --color-paper: #f5f7fa;
+  --color-muted: #8b8fa0;
+  --color-accent: #00ffd1;
+
+  /* Manrope вместо Space Grotesk: у Space Grotesk нет кириллицы, русский текст падал на системный шрифт. */
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+}
+
+/* Лог деплоя в «Процессе»: строки по очереди «добегают» точками до статуса. */
+[data-log] .log-dots {
+  transition: clip-path 0.8s steps(24) calc(var(--i) * 0.9s);
+}
+[data-log] .log-status {
+  transition: opacity 0.15s calc(var(--i) * 0.9s + 0.8s);
+}
+[data-log='pending'] .log-dots {
+  clip-path: inset(0 100% 0 0);
+}
+[data-log='pending'] .log-status {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

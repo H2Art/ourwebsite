@@ -1,0 +1,15 @@
+---
+import { site } from '../data/site';
+import { url } from '../utils/url';
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 font-mono text-xs text-muted md:flex-row md:items-center md:justify-between">
+    <span>© {site.name}, {new Date().getFullYear()}</span>
+    <div class="flex flex-wrap gap-6">
+      <a href={site.telegram.url} data-goal="telegram-footer" class="transition-colors hover:text-accent">{site.telegram.label}</a>
+      <a href={site.phone.href} data-goal="phone-footer" class="transition-colors hover:text-accent">{site.phone.label}</a>
+      <a href={url('/privacy')} class="transition-colors hover:text-accent">Конфиденциальность</a>
+    </div>
+  </div>
+</footer>

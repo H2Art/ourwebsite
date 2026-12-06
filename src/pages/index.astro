@@ -1,0 +1,131 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MatrixRain from '../components/MatrixRain.astro';
+import ContactForm from '../components/ContactForm.astro';
+import CaseShot from '../components/CaseShot.astro';
+import DeployLog from '../components/DeployLog.astro';
+import { site, services, cases } from '../data/site';
+import { url } from '../utils/url';
+
+const formOn = site.formEndpoint.trim() !== '';
+---
+
+<Layout title={`${site.name} — разработка сайтов и веб-приложений`} description={site.description}>
+  <div class="relative isolate overflow-hidden">
+    <!-- Сетка в стиле редактора кода: инженерный характер без картинок -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-line)_1px,transparent_1px)] bg-[size:88px_88px] opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
+    ></div>
+    <MatrixRain />
+    <canvas
+      data-hero-3d
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-70 [mask-image:linear-gradient(to_bottom,black_40%,transparent_95%)]"
+    ></canvas>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/70 to-transparent md:via-ink/60"></div>
+
+    <section data-hero class="relative mx-auto max-w-6xl px-6 pb-16 pt-20 md:pb-28 md:pt-36">
+      <p data-hero-item class="font-mono text-sm text-accent">
+        <span class="text-muted">&gt;</span> <span data-typer>сайт запущен</span><span class="animate-pulse">_</span>
+      </p>
+      <h1 data-hero-item class="mt-8 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+        Создаём программы, которые <span class="text-accent">работают</span> на ваш бизнес.
+      </h1>
+      <p data-hero-item class="mt-8 max-w-xl text-lg leading-relaxed text-paper/80">
+        Сайты и веб-приложения под ключ. Цену и срок фиксируем до старта, а после запуска остаёмся на связи.
+      </p>
+      <div data-hero-item class="mt-12 flex flex-wrap gap-4">
+        <a
+          href="#contact"
+          class="rounded-sm bg-accent px-7 py-3.5 font-mono text-sm font-medium uppercase tracking-wider text-ink transition-shadow hover:shadow-[0_0_32px_rgba(0,255,209,0.45)]"
+        >
+          Обсудить проект
+        </a>
+        <a
+          href="#services"
+          class="rounded-sm border border-line px-7 py-3.5 font-mono text-sm uppercase tracking-wider text-paper transition-colors hover:border-accent hover:text-accent"
+        >
+          Услуги
+        </a>
+      </div>
+      <div data-hero-item class="mt-16 h-px md:mt-24 w-full bg-gradient-to-r from-transparent via-accent to-transparent opacity-60"></div>
+    </section>
+  </div>
+
+  <section id="services" class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <p data-reveal data-glitch class="font-mono text-xs uppercase tracking-widest text-accent">/ Услуги</p>
+    <ul class="mt-10 divide-y divide-line border-y border-line">
+      {
+        services.map((s, i) => (
+          <li data-reveal class="group grid gap-3 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline md:gap-4 md:py-10">
+            <span class="font-mono text-sm text-muted transition-colors group-hover:text-accent">0{i + 1}</span>
+            <div>
+              <h2 class="text-2xl font-medium md:text-3xl">
+                <a href={url(`/services/${s.slug}`)} class="transition-colors hover:text-accent">{s.title}</a>
+              </h2>
+              <p class={`mt-2 font-mono text-sm ${s.packages ? 'text-accent' : 'text-muted'}`}>{s.price}</p>
+            </div>
+            <p class="leading-relaxed text-muted">{s.short}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="process" class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <p data-reveal data-glitch class="font-mono text-xs uppercase tracking-widest text-accent">/ Процесс</p>
+    <div class="mt-10">
+      <DeployLog />
+    </div>
+  </section>
+
+  <section id="cases" class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <p data-reveal data-glitch class="font-mono text-xs uppercase tracking-widest text-accent">/ Кейсы</p>
+    <ul class="mt-10 grid gap-6 md:grid-cols-2">
+      {
+        cases.map((c) => (
+          <li data-reveal>
+            <a href={url(`/cases/${c.slug}`)} class="group block">
+              <CaseShot slug={c.slug} url={c.url} title={c.title} sizes="(min-width: 768px) 540px, 100vw" />
+              <span class="mt-5 block font-mono text-xs uppercase tracking-widest text-accent">{c.field}</span>
+              <h2 class="mt-2 text-2xl font-medium transition-colors group-hover:text-accent">{c.title}</h2>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="relative isolate overflow-hidden">
+    <MatrixRain />
+    <!-- Затемнение слева: дождь не должен спорить с текстом заявки -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-transparent"></div>
+    <section id="contact" class="relative mx-auto max-w-6xl px-6 py-20 md:py-32">
+      <div data-reveal class="max-w-3xl">
+        <h2 class="text-4xl font-bold leading-tight tracking-tight md:text-6xl">
+          Расскажите о проекте. Ответим в течение дня.
+        </h2>
+        <div class="mt-10 flex flex-wrap gap-6 font-mono text-lg">
+          <a href={site.telegram.url} data-goal="telegram-contact" class="border-b border-accent pb-1 text-accent transition-opacity hover:opacity-70">
+            Telegram {site.telegram.label}
+          </a>
+          <a href={site.phone.href} data-goal="phone-contact" class="border-b border-accent pb-1 text-accent transition-opacity hover:opacity-70">
+            {site.phone.label}
+          </a>
+        </div>
+        {
+          formOn && (
+            <ContactForm endpoint={site.formEndpoint} turnstileSiteKey={site.turnstileSiteKey} />
+          )
+        }
+      </div>
+    </section>
+  </div>
+  <script>
+    import { initHero3D } from '../scripts/hero3d';
+    import { initTyper } from '../scripts/typer';
+    initHero3D();
+    initTyper(['npm create site', 'npm run build', 'deploy --prod']);
+  </script>
+</Layout>

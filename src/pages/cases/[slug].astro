@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CaseShot from '../../components/CaseShot.astro';
+import { cases, site, type Case } from '../../data/site';
+import { url } from '../../utils/url';
+
+export function getStaticPaths() {
+  return cases.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+interface Props {
+  item: Case;
+}
+
+const { item } = Astro.props;
+---
+
+<Layout title={`${item.title} — кейс ${site.name}`} description={item.summary}>
+  <section class="mx-auto max-w-6xl px-6 py-24">
+    <a href={url('/cases')} class="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-accent">
+      ← Все кейсы
+    </a>
+    <p class="mt-8 font-mono text-xs uppercase tracking-widest text-accent">{item.field}</p>
+    <h1 class="mt-4 text-5xl font-bold tracking-tight md:text-6xl">{item.title}</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{item.summary}</p>
+
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-12 inline-block border-b border-accent pb-1 font-mono text-lg text-accent transition-opacity hover:opacity-70"
+    >
+      {item.url.replace(/^https?:\/\//, '')}
+    </a>
+
+    <div class="group mt-12">
+      <CaseShot slug={item.slug} url={item.url} title={item.title} sizes="(min-width: 1152px) 1104px, 100vw" eager />
+    </div>
+
+    <div class="mt-16 border-t border-line pt-12">
+      <h2 data-glitch class="font-mono text-xs uppercase tracking-widest text-muted">Что сделали</h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-2">
+        {
+          item.done.map((point, i) => (
+            <li class="flex gap-4">
+              <span class="font-mono text-sm text-accent">0{i + 1}</span>
+              <span class="leading-relaxed text-paper">{point}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>

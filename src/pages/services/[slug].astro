@@ -1,0 +1,77 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { services, site, type Service } from '../../data/site';
+import { url } from '../../utils/url';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<Layout title={`${service.title} — ${site.name}`} description={service.short}>
+  <section class="mx-auto max-w-6xl px-6 py-24">
+    <a href={url('/services')} class="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-accent">
+      ← Все услуги
+    </a>
+    <h1 class="mt-8 text-5xl font-bold tracking-tight md:text-6xl">{service.title}</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{service.short}</p>
+
+    {
+      service.packages ? (
+        <ul class="mt-16 grid gap-px overflow-hidden rounded-sm bg-line md:grid-cols-3">
+          {service.packages.map((pkg, i) => (
+            <li class={`flex flex-col p-8 ${i === 1 ? 'bg-ink-soft ring-1 ring-inset ring-accent' : 'bg-ink-soft'}`}>
+              <p class="font-mono text-xs uppercase tracking-widest text-muted">{pkg.name}</p>
+              <p class="mt-4 text-3xl font-medium text-accent">{pkg.price}</p>
+              <p class="mt-2 font-mono text-sm text-muted">Срок: {pkg.duration}</p>
+              <ul class="mt-8 flex-1 space-y-3 text-muted">
+                {pkg.includes.map((item) => (
+                  <li class="flex gap-3">
+                    <span class="text-accent" aria-hidden="true">+</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={site.telegram.url}
+                data-goal={`tariff-${service.slug}-${pkg.goal}`}
+                class={`mt-8 block rounded-sm px-5 py-3 text-center font-mono text-sm uppercase tracking-wider transition ${i === 1 ? 'bg-accent font-medium text-ink hover:shadow-[0_0_32px_rgba(0,255,209,0.45)]' : 'border border-line text-paper hover:border-accent hover:text-accent'}`}
+              >
+                Выбрать «{pkg.name}»
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <dl class="mt-16 grid gap-px overflow-hidden rounded-sm bg-line md:grid-cols-2">
+          <div class="bg-ink-soft p-8">
+            <dt class="font-mono text-xs uppercase tracking-widest text-muted">Стоимость</dt>
+            <dd class="mt-3 text-3xl font-medium text-accent">{service.price}</dd>
+          </div>
+          <div class="bg-ink-soft p-8">
+            <dt class="font-mono text-xs uppercase tracking-widest text-muted">Срок</dt>
+            <dd class="mt-3 text-3xl font-medium">{service.duration}</dd>
+          </div>
+        </dl>
+      )
+    }
+
+    <div class="mt-16 border-t border-line pt-12">
+      <p class="text-muted">Описание услуги, этапы работы и примеры — заполним.</p>
+    </div>
+
+    <a
+      href={site.telegram.url}
+      data-goal={`service-${service.slug}-telegram`}
+      class="mt-12 inline-block rounded-sm bg-accent px-7 py-3.5 font-mono text-sm font-medium uppercase tracking-wider text-ink transition-shadow hover:shadow-[0_0_32px_rgba(0,255,209,0.45)]"
+    >
+      Написать в Telegram
+    </a>
+  </section>
+</Layout>

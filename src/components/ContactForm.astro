@@ -1,0 +1,53 @@
+---
+import { url } from '../utils/url';
+
+interface Props {
+  endpoint: string;
+  turnstileSiteKey: string;
+}
+
+const { endpoint, turnstileSiteKey } = Astro.props;
+---
+
+<!-- Форма заявки. Выводится только при заданном endpoint (см. index.astro). -->
+<form id="contact-form" novalidate data-endpoint={endpoint} data-turnstile-key={turnstileSiteKey} class="relative mt-12 grid max-w-2xl gap-6">
+  <div class="grid gap-6 md:grid-cols-2">
+    <label class="grid gap-2">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted">Имя</span>
+      <input name="name" type="text" required autocomplete="name" class="rounded-sm border border-line bg-ink-soft px-4 py-3 text-paper outline-none transition-colors focus:border-accent" />
+    </label>
+    <label class="grid gap-2">
+      <span class="font-mono text-xs uppercase tracking-widest text-muted">Телефон или Telegram</span>
+      <input name="contact" type="text" required autocomplete="tel" placeholder="+7… или @ник" class="rounded-sm border border-line bg-ink-soft px-4 py-3 text-paper outline-none transition-colors focus:border-accent" />
+    </label>
+  </div>
+  <label class="grid gap-2">
+    <span class="font-mono text-xs uppercase tracking-widest text-muted">Расскажите о проекте</span>
+    <textarea name="message" rows="4" maxlength="2000" class="rounded-sm border border-line bg-ink-soft px-4 py-3 text-paper outline-none transition-colors focus:border-accent"></textarea>
+  </label>
+
+  <!-- Ловушка для ботов: скрыта от людей и от помощников чтения с экрана -->
+  <div aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+    <label>Сайт <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
+
+  <label class="flex items-start gap-3 text-sm leading-relaxed text-muted">
+    <input name="consent" type="checkbox" required class="mt-1 h-4 w-4 accent-[#00ffd1]" />
+    <span>Согласен на обработку персональных данных по <a href={url('/privacy')} class="text-paper underline underline-offset-4 hover:text-accent">политике конфиденциальности</a>.</span>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-6">
+    <button type="submit" class="rounded-sm bg-accent px-7 py-3.5 font-mono text-sm font-medium uppercase tracking-wider text-ink transition-shadow hover:shadow-[0_0_32px_rgba(0,255,209,0.45)]">
+      Отправить заявку
+    </button>
+    <p id="contact-form-status" role="status" aria-live="polite" class="text-sm text-muted"></p>
+  </div>
+</form>
+
+<script>
+  import { initForm } from '../scripts/form';
+  const form = document.getElementById('contact-form');
+  if (form) initForm(form.dataset.endpoint ?? '', form.dataset.turnstileKey ?? '');
+</script>

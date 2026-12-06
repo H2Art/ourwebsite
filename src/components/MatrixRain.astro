@@ -1,0 +1,11 @@
+<!-- Фон-дождь для акцентных секций. Затухает к низу, чтобы не спорить с текстом. -->
+<canvas
+  data-matrix
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-30 [mask-image:linear-gradient(to_bottom,black_30%,transparent_95%)]"
+></canvas>
+
+<script>
+  import { initMatrix } from '../scripts/matrix';
+  initMatrix();
+</script>

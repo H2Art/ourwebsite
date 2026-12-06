@@ -1,0 +1,39 @@
+---
+import { steps } from '../data/site';
+---
+
+<div data-reveal class="overflow-hidden rounded-sm border border-line bg-ink-soft">
+  <div class="flex items-center gap-3 border-b border-line px-4 py-2.5" aria-hidden="true">
+    <span class="flex gap-1.5">
+      <span class="size-2.5 rounded-full bg-line"></span>
+      <span class="size-2.5 rounded-full bg-line"></span>
+      <span class="size-2.5 rounded-full bg-line"></span>
+    </span>
+    <span class="font-mono text-xs text-muted">deploy.log</span>
+  </div>
+  <ol data-log class="space-y-8 p-6 md:p-10">
+    {
+      steps.map((step, i) => (
+        <li data-log-line style={`--i:${i}`}>
+          <div class="flex items-baseline gap-3 font-mono text-sm md:text-lg">
+            <span class="text-accent">[0{i + 1}]</span>
+            <span class="text-paper">{step.title}</span>
+            <span aria-hidden="true" class="log-dots min-w-6 flex-1 overflow-hidden whitespace-nowrap text-muted/40">
+              {'.'.repeat(120)}
+            </span>
+            <span class="log-status text-accent">готово</span>
+          </div>
+          <p class="mt-2 leading-relaxed text-muted md:pl-[3.4rem]">{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="px-6 pb-6 font-mono text-sm text-muted md:px-10 md:pb-10" aria-hidden="true">
+    <span class="text-accent">$</span> <span class="animate-pulse">_</span>
+  </p>
+</div>
+
+<script>
+  import { initDeployLog } from '../scripts/deploy-log';
+  initDeployLog();
+</script>
