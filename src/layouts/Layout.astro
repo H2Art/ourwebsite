@@ -12,14 +12,16 @@ import { url } from '../utils/url';
 
 const analyticsOn = isEnabled(site.metrikaId);
 // Превью на GitHub Pages не должно попасть в поиск раньше настоящего запуска.
-const noindex = import.meta.env.PUBLIC_NOINDEX === '1';
-
 interface Props {
   title: string;
   description: string;
+  indexable?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, indexable = true } = Astro.props;
+const noindex = !indexable || import.meta.env.PUBLIC_NOINDEX === '1';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = !noindex && Astro.site ? new URL(path, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -30,6 +32,13 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0a0a0c" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <title>{title}</title>
   </head>

@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { site } from '../data/site';
+import { isEnabled } from '../scripts/analytics';
 ---
 
-<Layout title={`Политика конфиденциальности — ${site.name}`} description="Как мы обрабатываем персональные данные.">
+<Layout title={`Политика конфиденциальности — ${site.name}`} description="Как мы обрабатываем персональные данные." indexable={false}>
   <article class="mx-auto max-w-3xl px-6 py-24 leading-relaxed">
     <h1 class="text-4xl font-bold tracking-tight md:text-5xl">Политика конфиденциальности</h1>
     <p class="mt-4 font-mono text-xs text-accent">ШАБЛОН: текст требует проверки юристом перед публикацией</p>
@@ -11,12 +12,13 @@ import { site } from '../data/site';
     <div class="mt-12 space-y-8 text-muted">
       <section>
         <h2 class="text-xl font-medium text-paper">1. Общие положения</h2>
-        <p class="mt-3">Оператор: {site.name}. Контакты: {site.telegram.label} в Telegram, {site.phone.label}. Реквизиты — заполним.</p>
+        <p class="mt-3">Для связи с {site.name} напишите Родиону в <a href={site.telegram.url} class="text-paper underline">Telegram</a> или позвоните по номеру <a href={site.phone.href} class="text-paper underline">{site.phone.label}</a>.</p>
       </section>
       <section>
         <h2 class="text-xl font-medium text-paper">2. Какие данные мы собираем</h2>
-        <p class="mt-3">Имя, контактный телефон или ник в Telegram и сведения о проекте, которые вы сообщаете сами.</p>
-        <p class="mt-3">Если вы приняли баннер cookies: обезличенные данные о посещениях сайта через Яндекс Метрику (cookies, IP-адрес, тип устройства, действия на сайте, в том числе нажатия на кнопки связи).</p>
+        <p class="mt-3">При обращении по телефону или через Telegram мы получаем контактные данные и сведения о проекте, которые вы сообщаете.</p>
+        {site.formEndpoint.trim() && <p class="mt-3">Через форму заявки мы получаем имя, контактный телефон или ник в Telegram и описание проекта.</p>}
+        {isEnabled(site.metrikaId) && <p class="mt-3">После согласия на cookies Яндекс Метрика получает данные о посещениях сайта, включая cookies, IP-адрес, тип устройства и действия на сайте.</p>}
       </section>
       <section>
         <h2 class="text-xl font-medium text-paper">3. Цели обработки</h2>

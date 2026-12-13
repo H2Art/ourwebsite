@@ -4,7 +4,7 @@ import { site } from '../data/site';
 import { url } from '../utils/url';
 ---
 
-<Layout title={`Страница не найдена — ${site.name}`} description="Такой страницы нет.">
+<Layout title={`Страница не найдена — ${site.name}`} description="Такой страницы нет." indexable={false}>
   <section class="mx-auto flex max-w-6xl flex-col items-start px-6 py-40">
     <p class="font-mono text-sm text-accent">404</p>
     <h1 class="mt-6 text-5xl font-bold tracking-tight md:text-6xl">Страница не найдена</h1>
