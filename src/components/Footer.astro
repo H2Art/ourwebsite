@@ -5,7 +5,11 @@ import { url } from '../utils/url';
 
 <footer class="theme-dark border-t border-line bg-ink text-paper">
   <div class="mx-auto flex max-w-[85rem] flex-col gap-4 px-4 py-8 font-mono text-xs text-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-    <span>© {site.name}, {new Date().getFullYear()}</span>
+    <div class="space-y-2">
+      <p>© {site.name}, {new Date().getFullYear()}</p>
+      <p>Исполнитель — Белов Родион Андреевич</p>
+      <p>Самозанятый, ИНН 422005881705</p>
+    </div>
     <div class="flex flex-wrap gap-6">
       <a href={site.telegram.url} data-goal="telegram-footer" class="transition-colors hover:text-accent">Telegram</a>
       <a href={site.phone.href} data-goal="phone-footer" class="transition-colors hover:text-accent">{site.phone.label}</a>

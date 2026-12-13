@@ -28,7 +28,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
     </nav>
     <div class="flex items-center gap-2 sm:gap-5">
       <details class="group relative md:hidden">
-        <summary class="cursor-pointer list-none font-mono [&::-webkit-details-marker]:hidden text-xs uppercase tracking-widest text-muted hover:text-accent">Меню</summary>
+        <summary class="flex min-h-11 cursor-pointer list-none items-center font-mono [&::-webkit-details-marker]:hidden text-xs uppercase tracking-widest text-muted hover:text-accent">Меню</summary>
         <nav class="absolute right-0 top-full z-20 mt-4 flex min-w-[10rem] flex-col gap-4 border border-line bg-ink-soft p-5 font-mono text-xs uppercase tracking-widest text-muted">
           {
             links.map((l) => (
@@ -39,7 +39,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href 
           }
         </nav>
       </details>
-      <a href={site.telegram.url} data-goal="telegram-header" class="font-mono text-xs uppercase tracking-widest text-accent hover:opacity-70">Telegram</a>
+      <a href={site.telegram.url} data-goal="telegram-header" class="flex min-h-11 items-center font-mono text-xs uppercase tracking-widest text-accent hover:opacity-70">Telegram</a>
       <button hidden data-theme-toggle type="button" aria-label="Тёмная тема" aria-pressed="true" title="Тёмная тема" class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-line px-2 text-paper hover:border-accent sm:px-3">
         <span class="theme-toggle-icon" aria-hidden="true"></span>
         <span class="hidden text-sm sm:inline" aria-hidden="true">Тема</span>
