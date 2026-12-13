@@ -37,3 +37,24 @@ test('на телефоне строка шапки не переполняет�
   });
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('тема меняет оформление и сохраняется на других страницах', async ({ page }) => {
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Тёмная тема' });
+  const root = page.locator('html');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('#services')).toHaveCSS('background-color', 'rgb(23, 34, 40)');
+
+  await toggle.click();
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('#services')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await page.locator('#services a').first().click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(root).toHaveAttribute('data-theme', 'light');
+
+  await toggle.click();
+  await page.reload();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+});

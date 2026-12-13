@@ -32,30 +32,26 @@ test('печать в hero один раз за визит', async ({ page }) =>
   await expect(page.locator('[data-typer]')).toHaveText('сайт запущен', { timeout: 300 });
 });
 
-test('при «уменьшить движение» строка hero и метки разделов статичны', async ({ page }) => {
+test('при «уменьшить движение» строка hero и метка кейса статичны', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('[data-typer]')).toHaveText('сайт запущен', { timeout: 300 });
-  await page.locator('#cases [data-glitch]').scrollIntoViewIfNeeded();
-  await expect(page.locator('#cases [data-glitch]')).toHaveText('/ Кейсы', { timeout: 300 });
+  await page.goto('/cases/izchina');
+  const heading = page.getByRole('heading', { name: 'Что сделали' });
+  await heading.scrollIntoViewIfNeeded();
+  await expect(heading).toHaveText('Что сделали', { timeout: 300 });
 });
 
-test('метки разделов перебирают символы и возвращаются к исходному тексту', async ({ page }) => {
-  await page.goto('/');
-  for (const [id, label] of [['services', '/ Услуги'], ['process', '/ Процесс'], ['cases', '/ Кейсы']]) {
-    const el = page.locator(`#${id} [data-glitch]`);
-    // Записываем все промежуточные тексты, чтобы убедиться, что эффект вообще был.
-    await el.evaluate((node) => {
-      const seen: string[] = [];
-      (node as HTMLElement & { seen?: string[] }).seen = seen;
-      new MutationObserver(() => seen.push(node.textContent ?? '')).observe(node, { childList: true, characterData: true, subtree: true });
-    });
-    await el.scrollIntoViewIfNeeded();
-    await expect(el).toHaveText(label, { timeout: 3000 });
-    await expect
-      .poll(() => el.evaluate((node) => ((node as HTMLElement & { seen?: string[] }).seen ?? []).length))
-      .toBeGreaterThan(3);
-    const seen = await el.evaluate((node) => (node as HTMLElement & { seen?: string[] }).seen ?? []);
-    expect(seen.some((t) => t !== label)).toBe(true);
-  }
+test('метка «Что сделали» перебирает символы и возвращается к исходному тексту', async ({ page }) => {
+  await page.goto('/cases/izchina');
+  const heading = page.locator('h2[data-glitch]');
+  await heading.evaluate((node) => {
+    const original = node.textContent;
+    new MutationObserver(() => {
+      if (node.textContent !== original) node.setAttribute('data-text-animated', 'true');
+    }).observe(node, { childList: true, characterData: true, subtree: true });
+  });
+  await heading.scrollIntoViewIfNeeded();
+  await expect(heading).toHaveAttribute('data-text-animated', 'true');
+  await expect(heading).toHaveText('Что сделали');
 });

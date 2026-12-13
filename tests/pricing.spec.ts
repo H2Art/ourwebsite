@@ -38,9 +38,10 @@ test('кнопка выделенного тарифа залита акцент
   await page.goto('/services/landing');
   const buttons = page.locator('main a[data-goal^="tariff-landing-"]');
   await expect(buttons).toHaveCount(3);
-  await expect(buttons.nth(1)).toHaveCSS('background-color', 'rgb(0, 255, 209)');
-  await expect(buttons.nth(0)).not.toHaveCSS('background-color', 'rgb(0, 255, 209)');
-  await expect(buttons.nth(2)).not.toHaveCSS('background-color', 'rgb(0, 255, 209)');
+  const accent = 'rgb(0, 255, 209)';
+  await expect(buttons.nth(1)).toHaveCSS('background-color', accent);
+  await expect(buttons.nth(0)).not.toHaveCSS('background-color', accent);
+  await expect(buttons.nth(2)).not.toHaveCSS('background-color', accent);
 });
 
 test('на странице услуги без тарифов выводится обычная цена', async ({ page }) => {

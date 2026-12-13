@@ -24,7 +24,7 @@ test('кириллица в заголовке рисуется Manrope, а не
     await document.fonts.load(`700 48px "Manrope Variable"`, h1.textContent ?? '');
     return {
       family: getComputedStyle(h1).fontFamily,
-      loaded: document.fonts.check(`700 48px "Manrope Variable"`, 'Создаём программы'),
+      loaded: document.fonts.check(`700 48px "Manrope Variable"`, h1.textContent ?? ''),
     };
   });
   expect(result.family.startsWith('"Manrope Variable"')).toBe(true);

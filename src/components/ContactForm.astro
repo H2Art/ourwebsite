@@ -34,7 +34,7 @@ const { endpoint, turnstileSiteKey } = Astro.props;
   {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>}
 
   <label class="flex items-start gap-3 text-sm leading-relaxed text-muted">
-    <input name="consent" type="checkbox" required class="mt-1 h-4 w-4 accent-[#00ffd1]" />
+    <input name="consent" type="checkbox" required class="mt-1 h-4 w-4 accent-accent" />
     <span>Согласен на обработку персональных данных по <a href={url('/privacy')} class="text-paper underline underline-offset-4 hover:text-accent">политике конфиденциальности</a>.</span>
   </label>
 

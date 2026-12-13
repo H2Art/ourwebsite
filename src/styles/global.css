@@ -1,12 +1,13 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #0a0a0c;
-  --color-ink-soft: #15151a;
-  --color-line: #26262e;
-  --color-paper: #f5f7fa;
-  --color-muted: #8b8fa0;
-  --color-accent: #00ffd1;
+  --color-ink: #f8faf9;
+  --color-ink-soft: #ffffff;
+  --color-band: #eaf2f0;
+  --color-line: #cbd9d6;
+  --color-paper: #19292d;
+  --color-muted: #506361;
+  --color-accent: #006b62;
 
   /* Manrope вместо Space Grotesk: у Space Grotesk нет кириллицы, русский текст падал на системный шрифт. */
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
@@ -18,6 +19,19 @@
     background: var(--color-ink);
     color: var(--color-paper);
     scroll-behavior: auto;
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'],
+  .theme-dark {
+    --color-ink: #10181d;
+    --color-ink-soft: #172228;
+    --color-band: #14232a;
+    --color-line: #33454c;
+    --color-paper: #f1f7f5;
+    --color-muted: #a8bbb9;
+    --color-accent: #00ffd1;
+    color-scheme: dark;
   }
 
   body {
@@ -29,6 +43,23 @@
     background: var(--color-accent);
     color: var(--color-ink);
   }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.theme-toggle-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+
+[aria-pressed='true'] .theme-toggle-icon {
+  transform: rotate(180deg);
 }
 
 /* Лог деплоя в «Процессе»: строки по очереди «добегают» точками до статуса. */

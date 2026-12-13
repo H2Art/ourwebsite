@@ -25,12 +25,20 @@ const canonical = !noindex && Astro.site ? new URL(path, Astro.site).href : unde
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0a0a0c" />
+    <script is:inline>
+      try {
+        if (localStorage.getItem('matrixone-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        // При недоступном хранилище загружается тёмная тема.
+      }
+    </script>
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
