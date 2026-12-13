@@ -3,7 +3,9 @@ import { team, about } from '../src/data/site';
 
 test('на странице «О нас» вступление из данных, без заглушки', async ({ page }) => {
   await page.goto('/about');
-  await expect(page.locator('main')).toContainText(about);
+  for (const paragraph of about) {
+    await expect(page.locator('main')).toContainText(paragraph);
+  }
   await expect(page.locator('main')).not.toContainText('заполним');
 });
 
